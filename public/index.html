@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>Best Chess — Online</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">♞</span><span>Best Chess</span></div>
+      <div class="online-tag"><i></i> ONLINE MULTIPLAYER</div>
+    </header>
+
+    <section id="lobby" class="lobby">
+      <div class="lobby-copy">
+        <div class="eyebrow">PLAY WITH FRIENDS</div>
+        <h1>Your next move<br><em>starts here.</em></h1>
+        <p>Create a private chess room and send the room code to a friend. Or join a room they created.</p>
+      </div>
+      <div class="lobby-card">
+        <button id="create" class="primary big">Create a game</button>
+        <div class="or"><span></span> OR JOIN A GAME <span></span></div>
+        <label for="room-code">Room code</label>
+        <input id="room-code" maxlength="6" placeholder="ENTER CODE" autocomplete="off">
+        <button id="join" class="secondary big">Join game</button>
+        <p id="lobby-error" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="game" class="layout hidden">
+      <section class="game-panel">
+        <div class="room-strip">
+          <div><span class="eyebrow">ROOM CODE</span><strong id="room-label">------</strong></div>
+          <button id="copy-code" class="copy">Copy code</button>
+        </div>
+        <div class="player"><span class="avatar">♚</span><div><strong>Black</strong><small id="black-player">Waiting for opponent</small></div><span id="black-captured" class="captured"></span></div>
+        <div id="board" class="board" aria-label="Chess board"></div>
+        <div class="player"><span class="avatar">♔</span><div><strong>White</strong><small id="white-player">Waiting for opponent</small></div><span id="white-captured" class="captured"></span></div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="status-card">
+          <div class="eyebrow">YOUR COLOR: <b id="my-color">—</b></div>
+          <h2 id="status">Connecting…</h2>
+          <p id="turn-help">Waiting for game state.</p>
+        </div>
+        <div class="actions">
+          <button id="restart" class="secondary">New game</button>
+          <button id="leave" class="primary">Leave room</button>
+        </div>
+        <section class="moves-card">
+          <div class="section-heading"><h2>Move history</h2><span id="move-count">0 moves</span></div>
+          <ol id="move-list" class="move-list"><li class="empty">Moves will appear here.</li></ol>
+        </section>
+        <div class="tip"><b>HOW TO PLAY</b><br>Select one of your pieces, then select a highlighted square. Your moves are sent to your opponent in real time.</div>
+        <p id="game-error" class="error" role="alert"></p>
+      </aside>
+    </section>
+    <footer>BEST CHESS <span>·</span> PLAY ONLINE WITH A FRIEND</footer>
+  </main>
+  <script src="/client.js"></script>
+</body>
+</html>
